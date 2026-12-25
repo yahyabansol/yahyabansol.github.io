@@ -1,72 +1,123 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muhammad Yahya — Problems in. Systems out. · Bansol</title>
-    <meta
-      name="description"
-      content="Muhammad Yahya — software engineering student in Abbottabad, Pakistan & founder of Bansol. Full-stack web developer building AI-powered apps and websites for restaurants, cafés and local businesses."
-    />
-    <meta name="author" content="Muhammad Yahya" />
-    <meta name="theme-color" content="#050505" />
-
-    <!-- Favicons (Drip droplet in emerald) -->
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <!-- Open Graph & Social -->
-    <meta property="og:title" content="Muhammad Yahya — Problems in. Systems out." />
-    <meta
-      property="og:description"
-      content="The Problem Index: real business problems turned into working web & AI systems. Built by Muhammad Yahya (Bansol) in Abbottabad, Pakistan."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://yahyabansol.github.io/" />
-    <meta property="og:image" content="https://yahyabansol.github.io/og-image.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Muhammad Yahya — Problems in. Systems out." />
-    <meta
-      name="twitter:description"
-      content="Full-stack web developer & software engineering student in Abbottabad building systems for restaurants, cafés and local businesses."
-    />
-    <meta name="twitter:image" content="https://yahyabansol.github.io/og-image.png" />
-    <link rel="canonical" href="https://yahyabansol.github.io/" />
-
-    <!-- Typography: Bold Display (Syne), Expressive Serif (Fraunces), Clean Grotesque (Plus Jakarta Sans), Mono (JetBrains Mono) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Muhammad Yahya",
-        "jobTitle": "Full-Stack Web Developer & Founder of Bansol",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Bansol"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Abbottabad",
-          "addressCountry": "PK"
-        },
-        "url": "https://yahyabansol.github.io/",
-        "sameAs": [
-          "https://www.linkedin.com/in/muhammad-yahya-a91314407",
-          "https://github.com/yahyabansol"
-        ]
-      }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurant Websites, Ordering &amp; Billing | Muhammad Yahya · Bansol</title>
+<meta name="description" content="I build mobile menus, online ordering websites, counter billing systems and custom dashboards for restaurants, cafés and local businesses. Based in Abbottabad, Pakistan.">
+<meta name="author" content="Muhammad Yahya">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammad Yahya | Bansol">
+<meta property="og:description" content="Websites, ordering and billing for restaurants and cafés. Based in Abbottabad, Pakistan.">
+<meta property="og:image" content="https://yahyabansol-github-io.vercel.app/portfolio/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Muhammad Yahya at Bansol builds websites, ordering and billing for restaurants and cafés.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/portfolio/assets/mark.svg">
+<link rel="preload" href="/portfolio/assets/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/portfolio/assets/dining.webp" as="image">
+<link rel="stylesheet" href="/portfolio/style.css">
+<script src="/portfolio/site.js" defer></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="whatsapp" viewBox="0 0 24 24"><path d="M20.85 11.65a8.98 8.98 0 0 1-13.34 7.87L2.8 20.8l1.27-4.58A9 9 0 1 1 20.85 11.65Z" stroke-width="1.8"/><path fill="currentColor" stroke="none" d="M8.17 7.02c.28-.19.61-.14.96-.12.31 0 .42.18.57.49l.91 2.13c.12.29.02.49-.16.72l-.7.85c-.1.13-.08.26.02.45.74 1.33 1.72 2.12 3.05 2.72.22.1.38.08.54-.11l.86-1.1c.14-.18.34-.25.6-.14l2.16 1.02c.31.15.38.31.34.57-.14 1.58-1.53 2.38-2.99 2.1-2.24-.45-4.27-1.68-5.94-3.76-1.26-1.57-2.3-4.2-.22-5.82Z"/></symbol>
+ <symbol id="loc" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="fold" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="open" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+</svg>
+<a class="skip" href="#index">Skip to the Problem Index</a>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top"><img src="/portfolio/assets/mark.svg" width="42" height="28" alt="">Muhammad Yahya<span class="studio">Bansol</span></a>
+  <nav id="nav" aria-label="Main"><a href="#index">Problem Index</a><a href="#services">Services</a><a href="#about">About</a><a class="mobile" href="#contact">Contact</a></nav>
+  <a class="btn header-chat" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20can%20we%20talk%20about%20a%20project%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a>
+  <button type="button" class="mobile menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#list"/></svg></button>
+ </div>
+</header>
+<main>
+<section class="wrap hero" aria-labelledby="offer">
+ <div class="intro">
+  <div class="author">
+   <div class="portrait"><img src="/portfolio/assets/yahya.webp" alt="Muhammad Yahya" width="784" height="960"></div>
+   <div><strong>Founder, Bansol</strong><span><svg aria-hidden="true"><use href="#loc"/></svg>Abbottabad, Pakistan</span></div>
+  </div>
+  <h1 id="offer">Websites, ordering <br>and billing for <br>restaurants and cafés.</h1>
+  <p class="sub">I also build stock trackers and sales dashboards for local businesses.</p>
+  <div class="actions"><a class="btn mainchat" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20can%20we%20talk%20about%20a%20project%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Message me on WhatsApp</a><a class="textlink" href="#index">See the work</a></div>
+  <p class="signature">Problems in. Systems out.</p>
+ </div>
+ <article class="featured" aria-labelledby="feature-name">
+  <div class="stage" aria-hidden="true">
+   <div class="phone">
+    <div class="display">
+     <div class="dish">
+      <div class="status"><span>9:41</span><i></i><svg viewBox="0 0 56 12"><path d="M1 10v-1m4 1V7m4 3V5m4 5V3" stroke-width="2.7"/><path d="M18 5q7-6 14 0m-11 3q4-4 8 0m-5 2h2" stroke-width="2.3"/><rect x="37" y="2" width="16" height="9" rx="2"/><rect x="39" y="4" width="12" height="5" fill="currentColor" stroke="none"/></svg></div>
+      <div class="heading"><b>Hazara Bites</b><span><svg><use href="#loc"/></svg>Abbottabad, Pakistan</span></div>
+     </div>
+     <div class="menucontent">
+      <div class="filter"><b>All</b><span>Biryani</span><span>Karahi</span><span>BBQ</span></div>
+      <div class="dtitle">Our menu</div>
+      <div class="meal"><i></i>Chicken Biryani<b>+</b></div>
+      <div class="meal"><i></i>Chicken Karahi<b>+</b></div>
+      <div class="meal"><i></i>Seekh Kebab<b>+</b></div>
+      <div class="basket">View order</div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="feat-content">
+   <span class="tag">Paid client</span>
+   <div class="feat-text"><div><h2 id="feature-name">Hazara Bites</h2><p>Mobile ordering · UI mockup</p></div>
+    <button class="launch" aria-haspopup="dialog" aria-label="View Hazara Bites project and mobile mockup"><svg aria-hidden="true"><use href="#open"/></svg></button>
+   </div>
+  </div>
+ </article>
+</section>
+<section class="wrap work" id="index" aria-labelledby="index-title">
+ <div class="section-head"><h2 id="index-title">The Problem Index</h2><button class="all"><span>Expand all</span><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
+<details class="project">
+ <summary><span class="no">01</span><span class="question">Can customers order from their phones?</span><span class="client">Hazara Bites</span><span class="kind">Paid client</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+ <div class="answer"><div><p>I built a mobile menu with direct ordering.</p><details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>React, TypeScript, Tailwind CSS, Vercel</p></details>
+ <a class="textlink" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Hazara%20Bites.%20Can%20we%20talk%20about%20online%20ordering%20for%20my%20business%3F">Ask about a similar site</a></div>
+ <div class="capture"><img src="/portfolio/assets/hazara.webp" alt="Hazara Bites storefront and menu search" loading="lazy" width="800" height="500"></div></div>
+ </details><details class="project">
+ <summary><span class="no">02</span><span class="question">Can I share one link to our menu?</span><span class="client">Qissa Khwani</span><span class="kind">Client</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+ <div class="answer"><div><p>I put the menu and the restaurant’s story on one website.</p><details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>HTML, CSS, JavaScript, Netlify</p></details>
+ <a class="textlink" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Qissa%20Khwani.%20Can%20we%20talk%20about%20a%20menu%20website%20for%20my%20business%3F">Ask about a similar site</a></div>
+ <div class="capture"><img src="/portfolio/assets/qissa-khwani.webp" alt="Qissa Khwani Restaurant website with menu navigation" loading="lazy" width="800" height="500"></div></div>
+ </details><details class="project">
+ <summary><span class="no">03</span><span class="question">Can a sale update our stock?</span><span class="client">LCS Coffee &amp; Art</span><span class="kind">Client</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+ <div class="answer"><div><p>The till uses each recipe to subtract ingredients when a sale is recorded.</p><details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>React, TypeScript, Supabase, PostgreSQL, Vitest</p></details>
+ <a class="textlink" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20LCS%20Coffee%20%26%20Art.%20Can%20we%20talk%20about%20counter%20billing%20and%20stock%20management%20for%20my%20business%3F">Ask about a similar site</a></div>
+ <div class="capture"><img src="/portfolio/assets/lcs-coffee-and-art.webp" alt="LCS Coffee and Art public café website" loading="lazy" width="800" height="500"></div></div>
+ </details>
+</section>
+<section class="services" id="services">
+ <div class="wrap split"><h2>What I build</h2>
+ <div class="offers">
+  <article><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 12h26M8 8.5h.2m4 0h.2M8 17h13M8 22h8"/></svg><h3>Websites &amp; menus</h3><p>Give customers one link to your menu, opening hours and location.</p></article>
+  <article><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 10h20l2 18H4l2-18Zm5 3V8a5 5 0 0 1 10 0v5m-9 6 3 3 6-6"/></svg><h3>Online ordering</h3><p>Let customers choose dishes and place an order from their phone.</p></article>
+  <article><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 3h20v26l-5-3-5 3-5-3-5 3ZM11 10h10m-10 5h10m-10 5h5"/></svg><h3>Billing &amp; stock</h3><p>Create bills, send orders to the kitchen and track ingredients.</p></article>
+  <article><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="4" width="11" height="14" rx="2"/><rect x="18" y="4" width="11" height="8" rx="2"/><rect x="3" y="22" width="11" height="6" rx="2"/><rect x="18" y="16" width="11" height="12" rx="2"/></svg><h3>Custom software</h3><p>Need a dashboard or a tool for another business? Tell me what you do by hand.</p></article>
+ </div></div>
+</section>
+<section class="wrap split about" id="about"><h2>About me</h2><div><p>I’m Muhammad Yahya, founder of Bansol. I study software engineering at COMSATS University Islamabad, Abbottabad Campus.</p><div class="social"><a class="textlink" href="https://github.com/yahyabansol">GitHub</a><a class="textlink" href="https://www.linkedin.com/in/muhammad-yahya-a91314407">LinkedIn</a></div></div></section>
+<section id="contact"><div class="wrap"><h2>What would you like to change?</h2><p>For a quote, send a menu, screenshot or voice note and tell me what you need.</p>
+ <div class="actions"><a class="btn" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20can%20we%20talk%20about%20a%20project%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Message me on WhatsApp</a><a href="mailto:useorenta@gmail.com" class="textlink">useorenta@gmail.com</a></div>
+ <a class="number" href="https://wa.me/923316265176">+92 331 6265176</a>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Muhammad Yahya &nbsp;/&nbsp; Bansol</span><a href="#top">Back to top</a></div></footer>
+<dialog aria-labelledby="dlabel">
+ <div class="dhead"><span class="tag">Paid client</span><button aria-label="Close project" class="close"><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
+ <h2 id="dlabel">Hazara Bites</h2><p>I built and delivered a mobile ordering website for Hazara Bites in Abbottabad.</p>
+ <figure><div class="capture"><img src="/portfolio/assets/hazara.webp" width="800" height="500" alt="Hazara Bites website with its menu search and My Orders tab"></div><figcaption>Website screenshot. The phone on the homepage is a design mockup.</figcaption></figure>
+ <a class="btn" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Hazara%20Bites.%20Can%20we%20talk%20about%20online%20ordering%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Ask about a similar site</a>
+</dialog>
+</body>
 </html>
