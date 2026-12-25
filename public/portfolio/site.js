@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const nav = $('#nav');
 const menu = $('.menu');
-const card = $('.launch');
+const projectTriggers = document.querySelectorAll('.launch, [data-project="hazara"]');
 const modal = $('dialog');
 const all = $('.all');
 const projects = [...document.querySelectorAll('.project')];
@@ -19,7 +19,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape' && nav.classList.contains('visible')) {setMenu(false);menu.focus();}
 });
 matchMedia('(max-width:57rem)').addEventListener('change',()=>setMenu(false));
-card.addEventListener('click',()=>modal.showModal());
+projectTriggers.forEach(trigger => trigger.addEventListener('click', () => modal.showModal()));
 $('.close').addEventListener('click',()=>modal.close());
 modal.addEventListener('click',e=>{
  const b = modal.getBoundingClientRect();
