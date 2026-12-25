@@ -130,6 +130,7 @@
     if (location.hash === '#catalogue') catalogue.open = true;
   }
   window.addEventListener('hashchange',showCatalogue);
+  document.getElementById('browse-services').addEventListener('click', () => { catalogue.open = true; });
   filterServices();
   catalogue.querySelector('summary span').textContent = 'Browse all ' + total + ' services';
   catalogue.hidden = false;
