@@ -20,6 +20,8 @@
 <link rel="preload" href="/portfolio/assets/dining.webp" as="image">
 <link rel="stylesheet" href="/portfolio/style.css">
 <script src="/portfolio/site.js" defer></script>
+<link rel="stylesheet" href="/portfolio/services.css">
+<script src="/portfolio/services.js" defer></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -105,6 +107,24 @@
   <article><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 3h20v26l-5-3-5 3-5-3-5 3ZM11 10h10m-10 5h10m-10 5h5"/></svg><h3>Billing &amp; stock</h3><p>Create bills, send orders to the kitchen and track ingredients.</p></article>
   <article><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="4" width="11" height="14" rx="2"/><rect x="18" y="4" width="11" height="8" rx="2"/><rect x="3" y="22" width="11" height="6" rx="2"/><rect x="18" y="16" width="11" height="12" rx="2"/></svg><h3>Custom software</h3><p>Need a dashboard or a tool for another business? Tell me what you do by hand.</p></article>
  </div></div>
+ <template id="service-icon"><svg aria-hidden="true"><use href="#whatsapp"/></svg></template>
+ <details class="wrap" id="catalogue" hidden>
+  <summary><span>Browse all services</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+  <div class="split">
+   <div class="service-find">
+    <div class="service-input">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+     <input type="search" id="service-search" placeholder="Search services" aria-label="Search services" autocomplete="off" aria-controls="service-groups">
+     <button type="button" id="clear-services" hidden>Clear</button>
+    </div>
+    <p id="service-count" role="status"></p>
+    <p>Choose a service to ask me about it on WhatsApp.</p>
+   </div>
+   <div id="service-groups">
+    <div id="service-empty" hidden><p>Tell me what you’re trying to do.</p><a class="btn" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20can%20I%20ask%20about%20a%20custom%20project%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Ask on WhatsApp</a></div>
+   </div>
+  </div>
+ </details>
 </section>
 <section class="wrap split about" id="about"><h2>About me</h2><div><p>I’m Muhammad Yahya, founder of Bansol. I study software engineering at COMSATS University Islamabad, Abbottabad Campus.</p><div class="social"><a class="textlink" href="https://github.com/yahyabansol">GitHub</a><a class="textlink" href="https://www.linkedin.com/in/muhammad-yahya-a91314407">LinkedIn</a></div></div></section>
 <section id="contact"><div class="wrap"><h2>What would you like to change?</h2><p>For a quote, send a menu, screenshot or voice note and tell me what you need.</p>
