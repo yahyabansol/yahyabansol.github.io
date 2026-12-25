@@ -1,67 +1,72 @@
-import { about } from '../data';
-import { LineMask, Reveal, SectionIndex } from './MotionPrimitives';
+import { about, services, stats } from '../data';
+import { SolSprite } from './Characters';
+import { LiquidHeading, SplitHeading } from './Primitives';
 
 export default function About() {
   return (
-    <section id="about" className="border-b border-line bg-paper-2">
-      <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 sm:py-28 lg:px-14 lg:py-36">
-        <Reveal>
-          <SectionIndex
-            index="02"
-            label={about.kicker}
-            rightMeta="Engineering × Product × Business"
-          />
-        </Reveal>
+    <section
+      id="about"
+      className="relative bg-[#050505] text-white py-16 sm:py-22 overflow-hidden"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 caustic-shimmer" />
 
-        {/* Asymmetric 4 / 8 Editorial Spread */}
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <Reveal className="lg:sticky lg:top-28">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-moss">
-                Executive Perspective
-              </p>
-              <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-ink/75">
-                Software engineering, visual direction, and business logic unified under one roof.
-              </p>
-            </Reveal>
+      <div className="relative z-20 mx-auto max-w-5xl px-4 sm:px-6 space-y-10">
+        {/* Concise 2-line bio (photo removed completely — photo appears only in Hero) */}
+        <div className="max-w-3xl">
+          <div className="flex items-center gap-3 mb-4">
+            <SplitHeading
+              as="h2"
+              text={about.title}
+              className="font-serif font-semibold tracking-tight text-[clamp(2rem,5vw,3.4rem)] leading-[1.04] text-white"
+            />
+            <SolSprite active={true} />
           </div>
 
-          <div className="lg:col-span-8">
-            <LineMask inView>
-              <h2 className="font-serif text-[clamp(2rem,4.4vw,3.85rem)] italic leading-[1.08] tracking-[-0.015em] text-ink">
-                “{about.headline}”
-              </h2>
-            </LineMask>
+          <div className="space-y-2 text-sm sm:text-base text-zinc-300 leading-relaxed">
+            {about.lines.map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
+          </div>
+        </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
-              {about.paragraphs.map((para, idx) => (
-                <Reveal key={idx} delay={0.08 * (idx + 1)}>
-                  <p className="text-[15.5px] leading-[1.68] text-moss">{para}</p>
-                </Reveal>
-              ))}
+        {/* Stats Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {stats.map((stat) => (
+            <div
+              key={stat}
+              className="rounded-2xl bg-[#0C0C0F] border border-white/15 px-4 py-3.5 font-mono text-xs sm:text-sm font-medium text-white flex items-center gap-2.5"
+            >
+              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-white shrink-0" />
+              <span>{stat}</span>
             </div>
+          ))}
+        </div>
 
-            {/* 3 Architectural Pillars */}
-            <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-              {about.pillars.map((pillar, i) => (
-                <Reveal
-                  key={pillar.index}
-                  delay={0.06 * i}
-                  className="group flex flex-col justify-between bg-surface p-6 transition-colors hover:bg-paper sm:p-7"
+        {/* "What I build" Services Row */}
+        <div>
+          <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-3.5">
+            What I build
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            {services.map((svc, idx) => (
+              <div
+                key={svc.title}
+                className="rounded-3xl bg-[#0B0B0E] border border-white/14 hover:border-white/35 p-5 transition-colors"
+              >
+                <span className="font-mono text-[11px] text-zinc-500 block mb-1.5">
+                  0{idx + 1}
+                </span>
+                <LiquidHeading
+                  as="h3"
+                  className="font-serif text-lg sm:text-xl font-semibold text-white mb-1.5"
                 >
-                  <div>
-                    <div className="flex items-center justify-between font-mono text-[11px] text-moss">
-                      <span>{pillar.index}</span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-ink/15 transition-colors group-hover:bg-mint" />
-                    </div>
-                    <h3 className="mt-6 text-[18px] font-semibold tracking-[-0.02em] text-ink">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2.5 text-[14px] leading-relaxed text-moss">{pillar.body}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+                  {svc.title}
+                </LiquidHeading>
+                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                  {svc.line}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

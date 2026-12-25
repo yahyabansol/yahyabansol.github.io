@@ -1,203 +1,257 @@
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
-import portraitJpg from '../assets/yahya-editorial.jpg';
-import portraitWebp from '../assets/yahya-editorial.webp';
-import { profile, work } from '../data';
-import { EASE_OUT_EXPO } from '../motionConfig';
-import { LineMask, LivePKTClock, Magnetic } from './MotionPrimitives';
+import { useRef, useState } from 'react';
+import yahyaHeroWebp from '../assets/yahya-hero-bw.webp';
+import yahyaHeroPng from '../assets/yahya-hero-bw.png';
+import { hero, profile, showcase } from '../data';
+import { useDrip, useReducedMotion } from '../dripContext';
+import { LiquidHeading, MagneticButton, SplitHeading } from './Primitives';
+
+function ShowcaseCard({ item, duplicate = false }) {
+  return (
+    <a
+      href={item.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={duplicate ? -1 : undefined}
+      aria-hidden={duplicate ? 'true' : undefined}
+      className="group w-[248px] sm:w-[276px] shrink-0 rounded-2xl border border-white/14 hover:border-white/45 bg-[#0D0D10]/90 overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-[0_10px_28px_rgba(0,0,0,0.6)]"
+    >
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141418] border-b border-white/10">
+        <img
+          src={item.screenshot}
+          alt={duplicate ? '' : `${item.name} live website`}
+          width="800"
+          height="500"
+          loading="eager"
+          decoding="async"
+          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+        />
+        <span className="absolute top-2.5 left-2.5 rounded-full bg-black/80 border border-white/20 px-2.5 py-0.5 font-mono text-[10px] text-zinc-200 backdrop-blur-xs">
+          {item.tag}
+        </span>
+      </div>
+
+      <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <p className="font-semibold text-xs sm:text-sm text-white truncate">
+            {item.name}
+          </p>
+          <p className="font-mono text-[10.5px] text-zinc-400 truncate">
+            {item.domain}
+          </p>
+        </div>
+        <span
+          aria-hidden="true"
+          className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/10 group-hover:bg-white group-hover:text-black text-white font-mono text-xs transition-colors"
+        >
+          ↗
+        </span>
+      </div>
+    </a>
+  );
+}
 
 export default function Hero() {
-  const sectionRef = useRef(null);
-  const prefersReduced = useReducedMotion();
+  const { say } = useDrip();
+  const reducedMotion = useReducedMotion();
+  const portraitCardRef = useRef(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, sx: 0, sy: 0 });
+  const [portraitHovered, setPortraitHovered] = useState(false);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
+  const handlePortraitMove = (e) => {
+    if (reducedMotion || !portraitCardRef.current) return;
+    const rect = portraitCardRef.current.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: (-ny * 9).toFixed(2),
+      ry: (nx * 11).toFixed(2),
+      sx: (nx * 10).toFixed(1),
+      sy: (ny * 8).toFixed(1),
+    });
+  };
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], prefersReduced ? [0, 0] : [0, 36]);
-  const portraitScale = useTransform(scrollYProgress, [0, 1], prefersReduced ? [1, 1] : [1, 1.045]);
+  const resetPortraitTilt = () => {
+    setPortraitHovered(false);
+    setTilt({ rx: 0, ry: 0, sx: 0, sy: 0 });
+  };
 
   return (
     <section
-      id="top"
-      ref={sectionRef}
-      className="relative overflow-hidden border-b border-line bg-paper pt-20 pb-12 sm:pt-22 sm:pb-16 lg:pt-22 lg:pb-16"
+      id="hero"
+      className="relative w-full max-w-full overflow-hidden bg-[#050505] text-white lg:min-h-[min(100svh,900px)] flex flex-col justify-between pt-18 sm:pt-22 pb-6 sm:pb-8 grain-overlay"
     >
-      {/* Exposed Architectural Grid Rails (Desktop) */}
+      {/* Subtle monochrome top spotlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1440px] px-14 lg:block"
-      >
-        <div className="grid h-full grid-cols-12">
-          <div className="col-span-4 border-l border-line/70" />
-          <div className="col-span-4 border-l border-line/70" />
-          <div className="col-span-4 border-x border-line/70" />
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[320px] h-[260px] sm:w-[680px] sm:h-[360px] rounded-full opacity-30"
+        style={{
+          background: 'radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%)',
+        }}
+      />
+
+      {/* Upper 1-Screen Stage: Photo (Left) + Name, Headline, 1 Short Intro Line, 1 CTA Button (Right) */}
+      <div className="relative z-20 mx-auto min-w-0 w-full max-w-6xl px-4 sm:px-6 lg:my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+          {/* Left: Compact Animated B&W Portrait */}
+          <div className="lg:col-span-4 flex justify-center lg:justify-start">
+            <div
+              ref={portraitCardRef}
+              onMouseEnter={() => {
+                setPortraitHovered(true);
+                say('', 'excited');
+              }}
+              onMouseMove={handlePortraitMove}
+              onMouseLeave={resetPortraitTilt}
+              style={{
+                transform:
+                  tilt.rx || tilt.ry
+                    ? `perspective(950px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
+                    : undefined,
+              }}
+              className="relative w-[176px] sm:w-[240px] lg:w-[272px] aspect-[4/4.5] rounded-3xl border border-white/16 bg-gradient-to-b from-white/[0.07] via-white/[0.02] to-[#050505] overflow-hidden shadow-[0_20px_56px_rgba(0,0,0,0.85)] transition-transform duration-200 ease-out select-none"
+            >
+              <div
+                aria-hidden="true"
+                style={{
+                  transform: `translate3d(${tilt.sx}px, ${tilt.sy}px, 0)`,
+                  background:
+                    'radial-gradient(circle at 50% 38%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 48%, rgba(5,5,5,0) 72%)',
+                }}
+                className="pointer-events-none absolute inset-0 transition-transform duration-200"
+              />
+
+              <svg
+                viewBox="0 0 320 320"
+                aria-hidden="true"
+                className="portrait-orbit-ring pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 w-[240px] h-[240px] opacity-30"
+              >
+                <circle
+                  cx="160"
+                  cy="160"
+                  r="130"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="1"
+                  strokeDasharray="5 7"
+                />
+              </svg>
+
+              <div
+                aria-hidden="true"
+                className="portrait-scan-beam pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-white/[0.08] to-transparent"
+              />
+
+              <div className="hero-portrait-float relative z-10 w-full h-full flex items-end justify-center pt-3">
+                <picture className="w-full h-full flex items-end justify-center">
+                  <source srcSet={yahyaHeroWebp} type="image/webp" />
+                  <img
+                    src={yahyaHeroPng}
+                    alt={profile.name}
+                    width="784"
+                    height="960"
+                    fetchPriority="high"
+                    decoding="async"
+                    className={`w-[90%] h-[94%] object-contain object-bottom transition-transform duration-500 ${
+                      portraitHovered ? 'scale-[1.035]' : 'scale-100'
+                    }`}
+                  />
+                </picture>
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#050505] via-[#050505]/75 to-transparent"
+              />
+              <div className="absolute inset-x-3.5 bottom-2.5 z-30 flex items-center justify-between font-mono text-[10px] text-zinc-300">
+                <span>Founder · {profile.studio}</span>
+                <span>{profile.location}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Bold Name + "Problems in. Systems out." + 1 Short Intro Line + 1 CTA */}
+          <div className="lg:col-span-8 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <LiquidHeading
+              as="p"
+              className="font-display font-extrabold uppercase tracking-[-0.02em] text-[clamp(1.35rem,2.9vw,2.35rem)] leading-none text-white mb-2.5"
+            >
+              MUHAMMAD YAHYA
+            </LiquidHeading>
+
+            <h1
+              aria-label="Problems in. Systems out."
+              className="flex flex-wrap items-baseline justify-center lg:justify-start gap-x-4 gap-y-1"
+            >
+              <SplitHeading
+                as="span"
+                text={hero.lineOne}
+                className="font-serif font-bold tracking-tight text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[0.98] text-white"
+              />
+              <SplitHeading
+                as="span"
+                text={hero.lineTwo}
+                className="font-serif font-bold tracking-tight text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[0.98] text-white"
+              />
+            </h1>
+
+            <p className="mt-3.5 text-sm sm:text-base lg:text-lg text-zinc-300 leading-relaxed max-w-xl">
+              {hero.intro}
+            </p>
+
+            <div className="mt-5">
+              <MagneticButton
+                as="a"
+                href="#index"
+                onMouseEnter={() => say('', 'excited')}
+                className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-zinc-200 text-black px-6 py-3 text-sm sm:text-base font-semibold shadow-sm cursor-pointer"
+              >
+                <span>{hero.cta}</span>
+                <span aria-hidden="true">↓</span>
+              </MagneticButton>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
-        {/* Top Architectural Telemetry Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-          className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 font-mono text-[10px] uppercase tracking-[0.16em] text-moss sm:text-[11px]"
-        >
-          <div className="flex items-center gap-2.5">
-            <span className="font-medium text-ink">01</span>
-            <span className="h-px w-5 bg-ink/25" />
-            <span className="hidden sm:inline">{profile.positioning}</span>
-            <span className="sm:hidden">{profile.role} · {profile.title}</span>
-          </div>
-
-          <div className="hidden items-center gap-4 md:flex">
-            <span>{profile.location}</span>
-            <span className="text-ink/25">/</span>
-            <span className="hidden xl:inline">{profile.coords}</span>
-            <span className="hidden xl:inline text-ink/25">/</span>
-            <LivePKTClock className="font-medium text-ink" />
-          </div>
-        </motion.div>
-
-        {/* Main Asymmetric Composition */}
-        <div className="mt-7 grid grid-cols-1 items-center gap-9 sm:mt-10 lg:mt-9 lg:grid-cols-12 lg:gap-8">
-          {/* Monumental Split-Axis Typography */}
-          <div className="lg:col-span-8">
-            <h1 className="sr-only">
-              {profile.name} — {profile.positioning}
-            </h1>
-
-            <div aria-hidden="true" className="select-none">
-              <LineMask delay={0.08}>
-                <span className="block text-[clamp(2.15rem,10.2vw,7.4rem)] font-semibold uppercase leading-[0.91] tracking-[-0.055em] text-ink">
-                  {profile.firstName}
-                </span>
-              </LineMask>
-
-              <LineMask delay={0.16}>
-                <span className="mt-1 block font-serif text-[clamp(1.75rem,6.4vw,4.9rem)] italic leading-[0.98] tracking-[-0.015em] text-moss sm:mt-2">
-                  architecting digital
-                </span>
-              </LineMask>
-
-              <div className="mt-1 flex items-baseline gap-4 lg:pl-[18%] xl:pl-[24%]">
-                <LineMask delay={0.24}>
-                  <span className="block text-[clamp(2.15rem,10.2vw,7.4rem)] font-semibold uppercase leading-[0.91] tracking-[-0.055em] text-ink">
-                    {profile.lastName}
-                    <span className="text-mint">.</span>
-                  </span>
-                </LineMask>
-              </div>
-            </div>
-
-            {/* Role pill strip on mobile/tablet for immediate scanning */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.28, ease: EASE_OUT_EXPO }}
-              className="mt-6 flex flex-wrap items-center gap-2 lg:mt-8"
-            >
-              <span className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-surface px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink">
-                <span className="live-dot h-1.5 w-1.5 rounded-full bg-mint" />
-                Available for select projects
-              </span>
-              <span className="rounded-full border border-line px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss">
-                {profile.architectTitle}
-              </span>
-            </motion.div>
-          </div>
-
-          {/* Asymmetric Architectural Portrait Monolith */}
-          <motion.div
-            initial={{ opacity: 0, clipPath: 'inset(12% 0% 12% 0% round 20px)' }}
-            animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 20px)' }}
-            transition={{ duration: 0.9, delay: 0.18, ease: EASE_OUT_EXPO }}
-            style={{ y: portraitY }}
-            className="lg:col-span-4"
-          >
-            <figure className="relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[20px] border border-ink/15 bg-ink text-paper shadow-[0_28px_72px_-32px_rgba(7,26,18,0.52)] lg:max-w-none">
-              {/* Monolith Header */}
-              <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] sm:px-5">
-                <span className="text-white/55">Fig. 01 — Founder</span>
-                <span className="flex items-center gap-1.5 text-mint">
-                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-mint" />
-                  Bansol
-                </span>
-              </div>
-
-              {/* Clean Studio Portrait Crop */}
-              <div className="relative aspect-[760/820] w-full overflow-hidden bg-[#0D1118] lg:aspect-[760/740]">
-                <motion.picture style={{ scale: portraitScale }} className="block h-full w-full">
-                  <source srcSet={portraitWebp} type="image/webp" />
-                  <img
-                    src={portraitJpg}
-                    alt="Muhammad Yahya — Founder of Bansol and Software Engineer"
-                    width="760"
-                    height="880"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </motion.picture>
-                {/* Subtle bottom gradient anchor so caption rule reads cleanly */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/80 to-transparent"
-                />
-              </div>
-
-              {/* Monolith Telemetry Footer */}
-              <figcaption className="grid grid-cols-2 border-t border-white/10 bg-forest font-mono text-[10px] uppercase tracking-[0.12em]">
-                <div className="border-r border-white/10 px-3.5 py-3 sm:px-5">
-                  <p className="text-white/40">Location</p>
-                  <p className="mt-0.5 text-white/90">
-                    <span className="hidden min-[440px]:inline lg:hidden xl:inline">{profile.location}</span>
-                    <span className="min-[440px]:hidden lg:inline xl:hidden">Abbottabad, PK</span>
-                  </p>
-                </div>
-                <div className="px-3.5 py-3 sm:px-5">
-                  <p className="text-white/40">Venture</p>
-                  <p className="mt-0.5 text-mint">Bansol Studio</p>
-                </div>
-              </figcaption>
-            </figure>
-          </motion.div>
+      {/* Lower 1-Screen Stage: REAL WORK SHOWCASE Strip (Live Screenshots + Auto-Scrolling Marquee) */}
+      <div className="relative z-20 mt-5 sm:mt-7 min-w-0 w-full max-w-full overflow-hidden">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 mb-2.5 flex items-center justify-between gap-2">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-400">
+            Live Shipped Work · {showcase.length} Sites
+          </span>
+          <span className="font-mono text-[11px] text-zinc-500 hidden sm:inline">
+            Hover to pause · Click to open live
+          </span>
         </div>
 
-        {/* Bottom Architectural Ledger */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.34, ease: EASE_OUT_EXPO }}
-          className="mt-8 flex flex-col justify-between gap-6 border-t border-line pt-6 sm:mt-10 sm:pt-7 lg:flex-row lg:items-end"
-        >
-          <p className="max-w-xl text-[15.5px] leading-[1.6] text-ink/80 sm:text-[17px]">
-            {profile.heroStatement}
-          </p>
-
-          <div className="flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
-            <Magnetic>
-              <a
-                href="#contact"
-                data-cursor="ENQUIRE"
-                className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[13.5px] font-medium text-paper transition-colors hover:bg-forest-2 min-[420px]:w-auto"
-              >
-                <span>Start a Project</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-            </Magnetic>
-
-            <a
-              href="#work"
-              className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-ink/20 bg-surface px-6 py-3.5 text-[13.5px] font-medium text-ink transition-colors hover:border-ink hover:bg-paper-2 min-[420px]:w-auto"
-            >
-              <span>Selected Work ({String(work.length).padStart(2, '0')})</span>
-              <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-            </a>
+        {reducedMotion ? (
+          <div className="no-scrollbar mx-auto w-full max-w-6xl px-4 sm:px-6 flex gap-3.5 overflow-x-auto pb-1">
+            {showcase.map((item) => (
+              <ShowcaseCard key={item.id} item={item} />
+            ))}
           </div>
-        </motion.div>
+        ) : (
+          <div className="showcase-marquee-wrap relative w-full max-w-full overflow-hidden">
+            {/* Subtle edge fade masks */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 sm:w-16 bg-gradient-to-r from-[#050505] to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 sm:w-16 bg-gradient-to-l from-[#050505] to-transparent"
+            />
+
+            <div className="showcase-marquee-track gap-3.5 pl-3.5">
+              {showcase.map((item) => (
+                <ShowcaseCard key={item.id} item={item} />
+              ))}
+              {showcase.map((item) => (
+                <ShowcaseCard key={`${item.id}-dup`} item={item} duplicate={true} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
