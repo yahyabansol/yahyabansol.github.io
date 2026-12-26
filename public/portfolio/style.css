@@ -401,3 +401,17 @@ dialog figure{background:#f3f3f1;margin:1.15rem 0;border-radius:9px;overflow:hid
  .dtitle{font-size:2.5cqw;margin-top:.75cqw}
  .basket{font-size:1.6cqw;margin-top:.65cqw}
 }
+
+/* A small entrance on the signature line. The experience loads only on request. */
+.signature{display:flex;align-items:center;gap:1rem}
+.descent{display:inline-flex;align-items:center;gap:.48rem;position:relative;color:#444;font:400 .75rem/1 Mono,monospace;letter-spacing:-.03em}
+.descent:before{content:"";position:absolute;inset:-12px -5px}
+.descent svg{width:1.3rem;height:1.3rem;transition:transform .3s}
+.descent:hover svg,.descent:focus-visible svg{transform:translateY(3px)}
+.descent:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:34rem){
+ .signature{gap:.45rem}
+ .descent span{display:none}
+ .descent svg{width:1.15rem;height:1rem}
+ .descent:before{inset:-13px -8px}
+}
