@@ -260,11 +260,12 @@ function render(id){
   if(id==='roof')$('#passes').setAttribute('aria-label','Route map');
   if(id==='desk')stamp('desk');
   const [level,title,hint]=info[id];
-  $('#level').textContent=level;$('h1').textContent=title;$('#hint').textContent=hint;
+  $('#level').textContent=level;$('h1').textContent=title;$('#hint').textContent=id==='desk'&&innerWidth<=600?'Swipe across the desk or tap an object.':hint;
   $('#home').textContent=id==='station'?'How to play':'← Station';
   $('#choices').replaceChildren();$('#targets').replaceChildren();
   for(const [label,x,y,action] of destinations[id]){
     const b=addButton($('#targets'),'',action,'spot');
+    b.setAttribute('aria-label',label);
     b.style.left=x+'%';b.style.top=y+'%';
     b.innerHTML='<em aria-hidden="true"></em><span>'+label+'</span>';
     addButton($('#choices'),label,action);

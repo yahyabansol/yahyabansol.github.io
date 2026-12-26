@@ -122,7 +122,7 @@ body[data-room=roof] .vignette{background:linear-gradient(transparent 60%,#05090
  #choices button{font-size:12px;min-height:36px;padding:0 9px}
 }
 @media(max-height:710px) and (orientation:portrait){.camera,.vignette,body[data-room=desk] .vignette{height:42dvh}.world,body[data-room=desk] .world{width:max(100%,84dvh)}#hint{display:none}#choices{margin-top:10px}}
-@media(max-width:360px){footer{gap:5px}#choices button{padding:0 9px;font-size:13px}#passes span{font-size:0}#passes span:before{content:'Map';font-size:12px}}
+@media(max-width:360px){footer{gap:5px}#choices button{padding:0 9px;font-size:13px}#passes{letter-spacing:0}#passes b{display:none}}
 .letter{background:#efe7d5;color:#29221b}
 .letter .body p{color:#453829;font-size:clamp(1rem,2.25vw,1.26rem);font-family:Fraunces,serif;line-height:1.55;margin:1rem 0}
 .letter .titlebar{background:#392f25;color:#fff}
