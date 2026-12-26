@@ -55,8 +55,8 @@
   <div class="actions"><a class="btn mainchat" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20can%20we%20talk%20about%20a%20project%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Message me on WhatsApp</a><a class="textlink" id="browse-services" href="#catalogue">All services</a></div>
   <p class="signature">Problems in. Systems out.</p>
  </div>
- <article class="featured" aria-labelledby="feature-name">
-  <div class="stage" aria-hidden="true">
+ <article class="featured" aria-label="Featured projects" aria-roledescription="carousel">
+  <div class="stage visible" aria-hidden="true">
    <div class="phone">
     <div class="display">
      <div class="dish">
@@ -75,9 +75,24 @@
    </div>
   </div>
   <div class="feat-content">
-   <span class="tag">Paid client</span>
-   <div class="feat-text"><div><h2 id="feature-name">Hazara Bites</h2><p>Mobile ordering · UI mockup</p></div>
-    <button class="launch" aria-haspopup="dialog" aria-label="View Hazara Bites project and mobile mockup"><svg aria-hidden="true"><use href="#open"/></svg></button>
+   <div class="reel-head">
+    <span class="tag">Paid client</span>
+    <div class="reel-controls" hidden>
+     <button class="rotation" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+     <button class="back" aria-label="Previous featured project"><svg aria-hidden="true"><use href="#next"/></svg></button>
+     <button class="forward" aria-label="Next featured project"><svg aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+   </div>
+   <button class="launch" aria-haspopup="dialog" aria-label="Enlarge Hazara Bites screenshot"></button>
+   <div class="reel-foot">
+    <div class="feat-text">
+     <div class="project-name" aria-live="off" aria-atomic="true">
+      <h2 id="feature-name">Hazara Bites</h2>
+      <p>Ordering · UI mockup</p>
+     </div>
+     <a class="live-link" href="/portfolio/demo.html#menu" target="_blank" rel="noopener noreferrer" aria-label="Live preview of Hazara Bites sample menu">Live preview <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+    <div class="sequence" aria-hidden="true"></div>
    </div>
   </div>
  </article>
