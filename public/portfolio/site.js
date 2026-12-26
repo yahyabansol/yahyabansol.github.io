@@ -1,7 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const nav = $('#nav');
 const menu = $('.menu');
-const projectTriggers = document.querySelectorAll('.launch, [data-project="hazara"]');
 const modal = $('dialog');
 const all = $('.all');
 const projects = [...document.querySelectorAll('.project')];
@@ -19,7 +18,32 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape' && nav.classList.contains('visible')) {setMenu(false);menu.focus();}
 });
 matchMedia('(max-width:57rem)').addEventListener('change',()=>setMenu(false));
-projectTriggers.forEach(trigger => trigger.addEventListener('click', () => modal.showModal()));
+let active = 0;
+function displayProject(index) {
+  active = (index + projects.length) % projects.length;
+  const row = projects[active];
+  const image = row.querySelector('.shot img');
+  const enlarged = modal.querySelector('.large');
+  enlarged.alt = image.alt;
+  enlarged.src = image.src;
+  modal.querySelector('.tag').textContent = row.querySelector('.kind').textContent;
+  modal.querySelector('.counter').textContent = String(active+1).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0');
+  modal.querySelector('#dlabel').textContent = row.querySelector('.client').textContent;
+  modal.querySelector('.project-links').replaceChildren(...Array.from(row.querySelector('.project-links').children, el=>el.cloneNode(true)));
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+}
+$('.gallery').onclick = () => displayProject(0);
+$('.launch').onclick = () => displayProject(projects.indexOf($('#work-hazara')));
+projects.forEach((row,index)=>row.querySelector('.shot').onclick=()=>displayProject(index));
+$('.arrows button:first-child').onclick = () => displayProject(active-1);
+$('.arrows button:last-child').onclick = () => displayProject(active+1);
+modal.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    displayProject(active+(e.key==='ArrowLeft'?-1:1));
+  }
+});
 $('.close').addEventListener('click',()=>modal.close());
 modal.addEventListener('click',e=>{
  const b = modal.getBoundingClientRect();
@@ -41,3 +65,19 @@ const sticky = new IntersectionObserver(()=>{
 },{rootMargin:'-64px 0px 0px 0px'});
 sticky.observe($('.mainchat'));
 sticky.observe($('#contact'));
+
+// A client can open a link straight to the gallery or to an individual case.
+function openSharedWork() {
+  if (location.hash === '#gallery') {
+    $('#index').scrollIntoView({behavior:'instant'});
+    displayProject(0);
+    return;
+  }
+  const match = projects.find(row => '#'+row.id === location.hash);
+  if (match) match.open = true;
+}
+modal.addEventListener('close',()=>{
+  if (location.hash === '#gallery') history.replaceState(null,'','#index');
+});
+window.addEventListener('hashchange',openSharedWork);
+openSharedWork();

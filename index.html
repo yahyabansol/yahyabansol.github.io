@@ -29,6 +29,8 @@
  <symbol id="loc" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
  <symbol id="fold" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
  <symbol id="open" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
  <symbol id="list" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
 </svg>
@@ -81,84 +83,157 @@
  </article>
 </section>
 <section class="wrap work" id="index" aria-labelledby="index-title">
- <div class="section-head"><h2 id="index-title">The Problem Index</h2><button class="all"><span>Expand all</span><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
- <details class="project">
+ <div class="section-head"><h2 id="index-title">The Problem Index</h2><div class="view-tools"><button class="gallery" aria-haspopup="dialog" aria-label="Browse project screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="15" rx="2"/><path d="M8 2h11a2 2 0 0 1 2 2v12M3 16l5-5 4 4 2-2 3 3"/><circle cx="13" cy="9" r="1"/></svg><span>Gallery</span></button><button class="all"><span>Expand all</span><svg aria-hidden="true"><use href="#plus"/></svg></button></div></div>
+ <details class="project" id="work-royal">
   <summary>
-   <span class="no">01</span><span class="question">Can guests ask about dates on WhatsApp?</span>
+   <span class="no">01</span><img class="thumb" loading="lazy" alt="" src="/portfolio/shots/royal.webp">
+   <span class="question">Can guests check dates on WhatsApp?</span>
    <span class="client">Royal Palace Marquee</span><span class="kind">Demo</span><svg aria-hidden="true"><use href="#plus"/></svg>
   </summary>
   <div class="answer">
-   <div>
-    <p>Guests can browse the venue, choose an event type and send their preferred date in a WhatsApp enquiry.</p>
-    <details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>React, TypeScript, Vite, WhatsApp links</p></details>
-   </div>
-   <div class="project-links">
-    <a class="textlink" href="https://github.com/yahyabansol/royal-palace-marquee" target="_blank" rel="noopener noreferrer" aria-label="View Royal Palace Marquee on GitHub">View on GitHub</a>
-    <a class="enquire" aria-label="Ask about a booking enquiry website on WhatsApp" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Royal%20Palace%20Marquee.%20Can%20we%20talk%20about%20a%20booking%20enquiry%20website%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Ask on WhatsApp</a>
+   <button class="shot" aria-label="Enlarge Royal Palace Marquee screenshot" aria-haspopup="dialog">
+    <img src="/portfolio/shots/royal.webp" alt="Venue homepage with a booking enquiry button" loading="lazy"><span><svg aria-hidden="true"><use href="#open"/></svg></span>
+   </button>
+   <div class="caption">
+    <p>Guests explore the venue, choose an event type and send their preferred date to the team.</p>
+    <div class="project-links"><a class="btn visit" href="https://royal-palace-marquee-lovat.vercel.app/" target="_blank" rel="noopener noreferrer">Live preview <svg aria-hidden="true"><use href="#out"/></svg></a><a class="enquire" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Royal%20Palace%20Marquee.%20Can%20we%20talk%20about%20a%20venue%20booking%20website%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a></div>
+    <details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>React, TypeScript, Vite</p><a class="textlink" href="https://github.com/yahyabansol/royal-palace-marquee" target="_blank" rel="noopener noreferrer">View code on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a></details>
    </div>
   </div>
  </details>
- <details class="project">
+ <details class="project" id="work-hub">
   <summary>
-   <span class="no">02</span><span class="question">Can students track their progress online?</span>
-   <span class="client">OOPVerse</span><span class="kind">Demo</span><svg aria-hidden="true"><use href="#plus"/></svg>
+   <span class="no">02</span><img class="thumb" loading="lazy" alt="" src="/portfolio/shots/hub.webp">
+   <span class="question">Can students keep their tools in one place?</span>
+   <span class="client">Gen Z Student Hub</span><span class="kind">Client</span><svg aria-hidden="true"><use href="#plus"/></svg>
   </summary>
   <div class="answer">
-   <div>
-    <p>I built a Java learning app with interactive lessons, quizzes and a dashboard that tracks completed lessons.</p>
-    <details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>React, TypeScript, Node.js, Express, PostgreSQL</p></details>
-   </div>
-   <div class="project-links">
-    <a class="textlink" href="https://github.com/yahyabansol/oopverse" target="_blank" rel="noopener noreferrer" aria-label="View OOPVerse on GitHub">View on GitHub</a>
-    <a class="enquire" aria-label="Ask about a learning app with progress tracking on WhatsApp" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20OOPVerse.%20Can%20we%20talk%20about%20a%20learning%20app%20with%20progress%20tracking%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Ask on WhatsApp</a>
-   </div>
-  </div>
- </details>
- <details class="project">
-  <summary>
-   <span class="no">03</span><span class="question">Can AI turn a short brief into a video?</span>
-   <span class="client">AI Video Pipeline</span><span class="kind">Demo</span><svg aria-hidden="true"><use href="#plus"/></svg>
-  </summary>
-  <div class="answer">
-   <div>
-    <p>My Python tool sends a prompt to Runway and formats the clip as a vertical video for Reels or Shorts.</p>
-    <details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>Python, Runway API, FFmpeg</p></details>
-   </div>
-   <div class="project-links">
-    <a class="textlink" href="https://github.com/yahyabansol/ai-video-pipeline" target="_blank" rel="noopener noreferrer" aria-label="View AI Video Pipeline on GitHub">View on GitHub</a>
-    <a class="enquire" aria-label="Ask about automating video creation on WhatsApp" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20AI%20Video%20Pipeline.%20Can%20we%20talk%20about%20automating%20video%20creation%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Ask on WhatsApp</a>
+   <button class="shot" aria-label="Enlarge Gen Z Student Hub screenshot" aria-haspopup="dialog">
+    <img src="/portfolio/shots/hub.webp" alt="Student dashboard with study tools and quick actions" loading="lazy"><span><svg aria-hidden="true"><use href="#open"/></svg></span>
+   </button>
+   <div class="caption">
+    <p>One dashboard brings together focus timers, study aids and quick games. Try the Pomodoro timer.</p>
+    <div class="project-links"><a class="btn visit" href="https://gen-z-student-hub.vercel.app/" target="_blank" rel="noopener noreferrer">Live preview <svg aria-hidden="true"><use href="#out"/></svg></a><a class="enquire" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Gen%20Z%20Student%20Hub.%20Can%20we%20talk%20about%20a%20custom%20dashboard%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a></div>
+    
    </div>
   </div>
  </details>
- <details class="project">
+ <details class="project" id="work-three">
   <summary>
-   <span class="no">04</span><span class="question">Can customers order from their phones?</span>
-   <span class="client">Hazara Bites</span><span class="kind paid">Paid client</span><svg aria-hidden="true"><use href="#plus"/></svg>
-  </summary>
-  <div class="answer">
-   <div>
-    <p>I built and delivered a mobile menu so customers can order directly from the restaurant.</p>
-    <details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>React, TypeScript, Tailwind CSS, Vercel</p></details>
-   </div>
-   <div class="project-links">
-    <button type="button" class="textlink" aria-haspopup="dialog" data-project="hazara">View project</button>
-    <a class="enquire" aria-label="Ask about online ordering on WhatsApp" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Hazara%20Bites.%20Can%20we%20talk%20about%20online%20ordering%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Ask on WhatsApp</a>
-   </div>
-  </div>
- </details>
- <details class="project">
-  <summary>
-   <span class="no">05</span><span class="question">Can visitors explore a 3D scene?</span>
+   <span class="no">03</span><img class="thumb" loading="lazy" alt="" src="/portfolio/shots/three.webp">
+   <span class="question">Can a website respond to movement?</span>
    <span class="client">Interactive 3D</span><span class="kind">Demo</span><svg aria-hidden="true"><use href="#plus"/></svg>
   </summary>
   <div class="answer">
-   <div>
-    <p>Visitors drag to look around, move the pointer to light up particles and click to send ripples through the scene.</p>
-    <details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>React, TypeScript, Three.js, React Three Fiber, WebGL</p></details>
+   <button class="shot" aria-label="Enlarge Interactive 3D screenshot" aria-haspopup="dialog">
+    <img src="/portfolio/shots/three.webp" alt="Canvas preview of the interactive particle scene" loading="lazy"><span><svg aria-hidden="true"><use href="#open"/></svg></span>
+   </button>
+   <div class="caption">
+    <p>Drag to rotate a field of particles or tap to send a ripple through it. Try the lightweight Canvas version.</p>
+    <div class="project-links"><a class="btn visit" href="/portfolio/demo.html#three" target="_blank" rel="noopener noreferrer">Try 3D demo <svg aria-hidden="true"><use href="#out"/></svg></a><a class="enquire" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Interactive%203D.%20Can%20we%20talk%20about%20an%20interactive%203D%20website%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a></div>
+    <details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>Original scene built with React Three Fiber, Three.js and WebGL.</p><a class="textlink" href="https://github.com/yahyabansol/interactive-3d" target="_blank" rel="noopener noreferrer">View code on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a></details>
    </div>
-   <div class="project-links">
-    <a class="textlink" href="https://github.com/yahyabansol/interactive-3d" target="_blank" rel="noopener noreferrer" aria-label="View Interactive 3D on GitHub">View on GitHub</a>
-    <a class="enquire" aria-label="Ask about an interactive 3D website on WhatsApp" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Interactive%203D.%20Can%20we%20talk%20about%20an%20interactive%203D%20website%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Ask on WhatsApp</a>
+  </div>
+ </details>
+ <details class="project" id="work-hazara">
+  <summary>
+   <span class="no">04</span><img class="thumb" loading="lazy" alt="" src="/portfolio/shots/hazara.webp">
+   <span class="question">Can customers order from their phones?</span>
+   <span class="client">Hazara Bites</span><span class="kind paid">Paid client</span><svg aria-hidden="true"><use href="#plus"/></svg>
+  </summary>
+  <div class="answer">
+   <button class="shot" aria-label="Enlarge Hazara Bites screenshot" aria-haspopup="dialog">
+    <img src="/portfolio/shots/hazara.webp" alt="Hazara Bites storefront and menu search" loading="lazy"><span><svg aria-hidden="true"><use href="#open"/></svg></span>
+   </button>
+   <div class="caption">
+    <p>I built a mobile ordering site for Hazara Bites in Abbottabad. Try a sample basket without sending an order.</p>
+    <div class="project-links"><a class="btn visit" href="/portfolio/demo.html#menu" target="_blank" rel="noopener noreferrer">Try sample menu <svg aria-hidden="true"><use href="#out"/></svg></a><a class="enquire" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Hazara%20Bites.%20Can%20we%20talk%20about%20online%20ordering%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a></div>
+    <details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>React, TypeScript, Tailwind CSS, Vercel</p></details>
+   </div>
+  </div>
+ </details>
+ <details class="project" id="work-video">
+  <summary>
+   <span class="no">05</span><img class="thumb" loading="lazy" alt="" src="/portfolio/shots/video.webp">
+   <span class="question">Can AI turn a brief into a video?</span>
+   <span class="client">AI Video Pipeline</span><span class="kind">Demo</span><svg aria-hidden="true"><use href="#plus"/></svg>
+  </summary>
+  <div class="answer">
+   <button class="shot" aria-label="Enlarge AI Video Pipeline screenshot" aria-haspopup="dialog">
+    <img src="/portfolio/shots/video.webp" alt="Browser demo of the video request builder" loading="lazy"><span><svg aria-hidden="true"><use href="#open"/></svg></span>
+   </button>
+   <div class="caption">
+    <p>My Python tool prepares vertical clips for Reels and Shorts. Try the request builder without generating a video.</p>
+    <div class="project-links"><a class="btn visit" href="/portfolio/demo.html#video" target="_blank" rel="noopener noreferrer">Try a dry run <svg aria-hidden="true"><use href="#out"/></svg></a><a class="enquire" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20AI%20Video%20Pipeline.%20Can%20we%20talk%20about%20automating%20video%20creation%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a></div>
+    <details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>Python, Runway API, FFmpeg</p><a class="textlink" href="https://github.com/yahyabansol/ai-video-pipeline" target="_blank" rel="noopener noreferrer">View code on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a></details>
+   </div>
+  </div>
+ </details>
+ <details class="project" id="work-school">
+  <summary>
+   <span class="no">06</span><img class="thumb" loading="lazy" alt="" src="/portfolio/shots/school.webp">
+   <span class="question">Can parents find admissions details?</span>
+   <span class="client">Frontier Grammar School</span><span class="kind">Demo</span><svg aria-hidden="true"><use href="#plus"/></svg>
+  </summary>
+  <div class="answer">
+   <button class="shot" aria-label="Enlarge Frontier Grammar School screenshot" aria-haspopup="dialog">
+    <img src="/portfolio/shots/school.webp" alt="Frontier Grammar School homepage with application link" loading="lazy"><span><svg aria-hidden="true"><use href="#open"/></svg></span>
+   </button>
+   <div class="caption">
+    <p>Parents can compare programmes, check admission requirements and find the steps to enrol.</p>
+    <div class="project-links"><a class="btn visit" href="https://yahyabansol.github.io/frontiergrammarschool.github.io/" target="_blank" rel="noopener noreferrer">Live preview <svg aria-hidden="true"><use href="#out"/></svg></a><a class="enquire" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Frontier%20Grammar%20School.%20Can%20we%20talk%20about%20a%20school%20website%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a></div>
+    <details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>HTML, CSS, JavaScript</p><a class="textlink" href="https://github.com/yahyabansol/frontiergrammarschool.github.io" target="_blank" rel="noopener noreferrer">View code on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a></details>
+   </div>
+  </div>
+ </details>
+ <details class="project" id="work-lcs">
+  <summary>
+   <span class="no">07</span><img class="thumb" loading="lazy" alt="" src="/portfolio/shots/lcs.webp">
+   <span class="question">Can regulars order coffee ahead?</span>
+   <span class="client">LCS Coffee &amp; Art</span><span class="kind">Client</span><svg aria-hidden="true"><use href="#plus"/></svg>
+  </summary>
+  <div class="answer">
+   <button class="shot" aria-label="Enlarge LCS Coffee &amp; Art screenshot" aria-haspopup="dialog">
+    <img src="/portfolio/shots/lcs.webp" alt="Coffee shop homepage with order and tracking options" loading="lazy"><span><svg aria-hidden="true"><use href="#open"/></svg></span>
+   </button>
+   <div class="caption">
+    <p>Customers can browse drinks, choose pickup or delivery and track an order.</p>
+    <div class="project-links"><a class="btn visit" href="https://lcs-coffee-and-art.vercel.app/" target="_blank" rel="noopener noreferrer">Live preview <svg aria-hidden="true"><use href="#out"/></svg></a><a class="enquire" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20LCS%20Coffee%20%26%20Art.%20Can%20we%20talk%20about%20a%20caf%C3%A9%20ordering%20system%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a></div>
+    
+   </div>
+  </div>
+ </details>
+ <details class="project" id="work-oop">
+  <summary>
+   <span class="no">08</span><img class="thumb" loading="lazy" alt="" src="/portfolio/shots/oop.webp">
+   <span class="question">Can students track their progress?</span>
+   <span class="client">OOPVerse</span><span class="kind">Demo</span><svg aria-hidden="true"><use href="#plus"/></svg>
+  </summary>
+  <div class="answer">
+   <button class="shot" aria-label="Enlarge OOPVerse screenshot" aria-haspopup="dialog">
+    <img src="/portfolio/shots/oop.webp" alt="OOPVerse sign-in screen" loading="lazy"><span><svg aria-hidden="true"><use href="#open"/></svg></span>
+   </button>
+   <div class="caption">
+    <p>Java lessons, quizzes and a progress dashboard. Try a sample question without signing in.</p>
+    <div class="project-links"><a class="btn visit" href="/portfolio/demo.html#lesson" target="_blank" rel="noopener noreferrer">Try a quiz <svg aria-hidden="true"><use href="#out"/></svg></a><a class="enquire" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20OOPVerse.%20Can%20we%20talk%20about%20a%20learning%20app%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a></div>
+    <details class="tech"><summary>Technical details <svg aria-hidden="true"><use href="#fold"/></svg></summary><p>React, TypeScript, Node.js, Express, PostgreSQL</p><a class="textlink" href="https://github.com/yahyabansol/oopverse" target="_blank" rel="noopener noreferrer">View code on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a></details>
+   </div>
+  </div>
+ </details>
+ <details class="project" id="work-qissa">
+  <summary>
+   <span class="no">09</span><img class="thumb" loading="lazy" alt="" src="/portfolio/shots/qissa.webp">
+   <span class="question">Can diners find specials at a glance?</span>
+   <span class="client">Qissa Khwani</span><span class="kind">Client</span><svg aria-hidden="true"><use href="#plus"/></svg>
+  </summary>
+  <div class="answer">
+   <button class="shot" aria-label="Enlarge Qissa Khwani screenshot" aria-haspopup="dialog">
+    <img src="/portfolio/shots/qissa.webp" alt="Qissa Khwani menu and ordering homepage" loading="lazy"><span><svg aria-hidden="true"><use href="#open"/></svg></span>
+   </button>
+   <div class="caption">
+    <p>Diners can jump straight to deals, browse popular dishes and build a basket.</p>
+    <div class="project-links"><a class="btn visit" href="https://qissakhwaniabtd.netlify.app/" target="_blank" rel="noopener noreferrer">Live preview <svg aria-hidden="true"><use href="#out"/></svg></a><a class="enquire" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Qissa%20Khwani.%20Can%20we%20talk%20about%20a%20digital%20menu%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a></div>
+    
    </div>
   </div>
  </details>
@@ -198,10 +273,13 @@
 </main>
 <footer><div class="wrap"><span>Muhammad Yahya &nbsp;/&nbsp; Bansol</span><a href="#top">Back to top</a></div></footer>
 <dialog aria-labelledby="dlabel">
- <div class="dhead"><span class="tag">Paid client</span><button aria-label="Close project" class="close"><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
- <h2 id="dlabel">Hazara Bites</h2><p>I built and delivered a mobile ordering website for Hazara Bites in Abbottabad.</p>
- <figure><div class="capture"><img src="/portfolio/assets/hazara.webp" width="800" height="500" alt="Hazara Bites website with its menu search and My Orders tab"></div><figcaption>Website screenshot. The phone on the homepage is a design mockup.</figcaption></figure>
- <a class="btn" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Hazara%20Bites.%20Can%20we%20talk%20about%20online%20ordering%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Ask about a similar site</a>
+ <div class="dhead"><span class="tag">Paid client</span><span class="counter"></span><button aria-label="Close project" class="close"><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
+ <h2 id="dlabel" aria-live="polite">Hazara Bites</h2>
+ <figure><img class="large" alt="Hazara Bites storefront and menu search" src="/portfolio/shots/hazara.webp"></figure>
+ <div class="gallery-end">
+  <div class="project-links"><a class="btn visit" href="/portfolio/demo.html#menu" target="_blank" rel="noopener noreferrer">Try sample menu <svg aria-hidden="true"><use href="#out"/></svg></a><a class="enquire" href="https://wa.me/923316265176?text=Hi%20Yahya%2C%20I%20saw%20Hazara%20Bites.%20Can%20we%20talk%20about%20online%20ordering%20for%20my%20business%3F"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a></div>
+  <div class="arrows"><button aria-label="Previous project"><svg aria-hidden="true"><use href="#next"/></svg></button><button aria-label="Next project"><svg aria-hidden="true"><use href="#next"/></svg></button></div>
+ </div>
 </dialog>
 </body>
 </html>

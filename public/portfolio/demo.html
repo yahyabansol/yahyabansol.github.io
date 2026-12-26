@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive previews · Muhammad Yahya</title><meta name="robots" content="noindex">
+<link rel="icon" href="assets/mark.svg">
+<style>
+@font-face{font-family:DM;src:url(assets/DMSans_400Regular.woff)}
+@font-face{font-family:DM;src:url(assets/DMSans_700Bold.woff);font-weight:700}
+@font-face{font-family:Fraunces;src:url(assets/Fraunces_400Regular.woff)}
+@font-face{font-family:Mono;src:url(assets/DMMono_400Regular.woff)}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.45 DM,sans-serif;color:#141414;background:#f6f6f3}
+header,main{width:min(1100px,92%);margin:auto}
+header,.line,.item,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:16px 0;border-bottom:1px solid #aaa}
+a{color:inherit;text-underline-offset:4px}
+header a{text-decoration:none;font-weight:700;font-size:.93rem}
+.pill,button{font:700 .94rem/1.3 DM,sans-serif;background:#121212;color:white;min-height:44px;border-radius:80px;border:0;cursor:pointer;padding:11px 19px}
+button:hover,.pill:hover{background:#373737}
+:focus-visible{outline:3px solid #577fea;outline-offset:4px}
+main{padding:clamp(1.5rem,6vh,5rem) 0}
+section{scroll-margin-top:14rem;display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:6%}
+[hidden]{display:none}
+small,.label{font:400 .8rem/1.5 Mono,monospace;letter-spacing:.06em;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font:400 clamp(2.6rem,5vw,4.6rem)/1.04 Fraunces,serif;letter-spacing:-.065em;margin:1.1rem 0}
+p{color:#575757;font-size:1.08rem;max-width:34em}
+p+p{margin-top:1rem}
+h2{font-size:1.6rem;letter-spacing:-.04em}
+.card{border-radius:22px;background:white;padding:clamp(1rem,3.4vw,3rem);box-shadow:0 18px 65px #1010100c;border:1px solid #dedede;min-width:0}
+#video .card,#three .card,#lesson .card{background:#121316;color:white;border:0}
+#video .label{color:#e8fa91}
+label{display:block;font-size:.92rem;font-weight:700;margin:1.35rem 0 .45rem}
+textarea,select{font:inherit;display:block;width:100%;background:#232529;border:1px solid #555961;color:#fff;border-radius:9px;padding:12px}
+select{min-height:46px;cursor:pointer}
+textarea{resize:vertical;min-height:6rem}
+.line>div{flex:1;min-width:0}
+pre{font:clamp(.8rem,1.15vw,1rem)/1.7 Mono,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #ffffff38;padding-top:1.25rem;margin:1.5rem 0;color:#ccc}
+#video button{color:#16171a;background:#e8fa91}
+#three .card{position:relative;padding:0;overflow:hidden}
+canvas{display:block;touch-action:none;cursor:grab;aspect-ratio:1.12;width:100%}
+canvas:active{cursor:grabbing}
+#three footer{padding:8px 20px 14px;flex-wrap:wrap;background:#090817}
+#three button{background:#ffffff20}
+#menu .card{background:#fffaf0;padding:0;overflow:hidden}
+.cover{background:linear-gradient(0deg,#000b,transparent),url(assets/food.webp) left 16% / 160% auto;color:white;padding:5rem 6% 1.4rem}
+.cover h2{font:400 2.3rem Fraunces,serif;letter-spacing:-.05em}
+.item{margin:0 6%;border-bottom:1px solid #ddd;padding:1rem 0;font-weight:700;gap:5px}
+.item span{margin-right:auto}
+.item button{width:44px;padding:0;font-size:1.3rem}
+.item output{min-width:1.6rem;text-align:center}
+#menu button{background:#193e2d}
+#menu button:disabled{background:#e9e6df;color:#666;cursor:default}
+#menu footer{padding:1.4rem 6%;flex-wrap:wrap}
+#lesson .card{background:radial-gradient(100% 80% at 10% 0,#2b205b,#100c1d)}
+#lesson .label,#lesson pre{color:#cac1ff}
+#lesson button{display:block;width:100%;border:1px solid #aea0fa69;margin-top:.75rem;background:#ffffff0b;text-align:left}
+#lesson button:is(:hover,[aria-pressed=true]){background:#5539d0}
+#lesson h2{margin-top:1rem}
+#result{color:white;margin-top:1rem;min-height:3rem}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:1.4rem}header{gap:4px}header a{font-size:.84rem}.pill{font-size:.82rem;padding:12px 14px}h1{margin:.5rem 0}p{font-size:1rem}small{font-size:.72rem}.item{font-size:.91rem}.line{flex-wrap:wrap}.line>div{flex-basis:9rem}select{padding:10px}pre{margin:1rem 0}.card{border-radius:15px}}
+</style></head>
+<body><header><a href="/#index">← Problem Index</a><a class="pill" id="ask" href="https://wa.me/923316265176">Ask on WhatsApp ↗</a></header>
+<main>
+<section id="video" hidden>
+<div><small>AI Video Pipeline / Dry run</small><h1>Plan a vertical video.</h1><p>Describe a shot and choose the clip settings. See the request my Python tool prepares for Runway.</p><p>This browser demo runs locally. It won’t generate a video or use API credits.</p></div>
+<div class="card">
+<div class="label">01 / Your brief</div>
+<label for="brief">Describe the scene</label>
+<textarea id="brief" maxlength="480" rows="3">Golden sunlight moves across a mountain cabin as the camera slowly pulls back.</textarea>
+<div class="line"><div><label for="model">Runway model</label><select id="model"><option value="gen3a_turbo">Gen-3 Alpha Turbo</option><option value="gen4_turbo">Gen-4 Turbo</option></select></div>
+<div><label for="duration">Duration</label><select id="duration"><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div></div>
+<pre id="request"></pre>
+<footer><small class="label">02 / Request</small><button id="copy">Copy JSON</button></footer>
+</div></section>
+<section id="three" hidden>
+<div><small>Interactive 3D / Canvas edition</small><h1>Set the scene in motion.</h1><p>Drag to rotate the particles. Tap anywhere to send a ripple through them.</p><p>This lightweight version works without WebGL. <a href="https://interactive-3d-two.vercel.app/" rel="noopener noreferrer" target="_blank">Open the original WebGL scene ↗</a></p></div>
+<div class="card"><canvas aria-label="Rotating particle field around an iridescent sphere. Use the arrow keys to rotate and space to send a ripple." tabindex="0"></canvas><footer><small>Drag to rotate</small><button id="wave">Ripple</button><button id="play">Pause</button></footer></div>
+</section>
+<section id="menu" hidden>
+<div><small>Hazara Bites / Sample menu</small><h1>Build an order.</h1><p>Choose a dish, change the quantity and review your basket.</p><p>This is a sample of the mobile ordering flow. Nothing is sent to the restaurant.</p></div>
+<div class="card"><div class="cover"><small>Abbottabad</small><h2>Hazara Bites</h2></div>
+<div id="items"></div><footer><output aria-live="polite" id="count"></output><button id="review">Review order</button></footer></div>
+</section>
+<section id="lesson" hidden>
+<div><small>OOPVerse / Sample lesson</small><h1>Try a Java quiz.</h1><p>Read a short example, pick an answer and see why it works.</p><p>This sample runs without an account. <a href="https://oopverse.vercel.app/" target="_blank" rel="noopener noreferrer">Sign in to the original app ↗</a></p></div>
+<div class="card"><div class="label">Java / Classes and objects</div><h2>Which line creates a Car object?</h2><pre>class Car {
+    String colour;
+}</pre><div id="choices"><button>Car car;</button><button>Car car = new Car();</button><button>String car = "Car";</button></div><p id="result" role="status">Choose one answer.</p></div>
+</section></main>
+<script src="demo.js"></script></body></html>
